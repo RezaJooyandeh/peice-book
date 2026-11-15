@@ -31,8 +31,8 @@
       <div class="filters" role="group" aria-label="Filter puzzles">
         ${k(`all`,`All ${h.length}`)}
         ${k(`collection`,`Collection ${h.filter(e=>e.status===`collection`).length}`)}
-        ${k(`wishlist`,`Want to play ${h.filter(e=>e.status===`wishlist`).length}`)}
-        ${k(`played-elsewhere`,`Competitions ${h.filter(e=>e.status===`played-elsewhere`).length}`)}
+        ${k(`played-elsewhere`,`Competition ${h.filter(e=>e.status===`played-elsewhere`).length}`)}
+        ${k(`wishlist`,`Want ${h.filter(e=>e.status===`wishlist`).length}`)}
         ${k(`sold`,`Sold ${h.filter(e=>e.status===`sold`).length}`)}
       </div>
       <label class="search"><span class="sr-only">Search collection</span><input type="search" value="${$(y)}" placeholder="Search puzzles…" data-search /></label>
@@ -57,13 +57,13 @@
       ${M($(e.favoriteVenue),`Favorite venue`)}
     </div>
     <section class="breakdown"><h2>Puzzle organization</h2>
-      <div class="bar" aria-label="${e.collection} in collection, ${e.wishlist} want to play, ${e.playedElsewhere} competitions, and ${e.sold} sold">
+      <div class="bar" aria-label="Collection: ${e.collection}, Competition: ${e.playedElsewhere}, Want: ${e.wishlist}, Sold: ${e.sold}">
         <span class="collection-segment" style="width:${e.total?e.collection/e.total*100:0}%"></span>
-        <span class="wishlist-segment" style="width:${e.total?e.wishlist/e.total*100:0}%"></span>
         <span class="played-elsewhere-segment" style="width:${e.total?e.playedElsewhere/e.total*100:0}%"></span>
+        <span class="wishlist-segment" style="width:${e.total?e.wishlist/e.total*100:0}%"></span>
         <span class="sold-segment" style="width:${e.total?e.sold/e.total*100:0}%"></span>
       </div>
-      <div class="legend"><span><i class="collection-dot"></i>${e.collection} in collection</span><span><i class="wishlist-dot"></i>${e.wishlist} want to play</span><span><i class="played-elsewhere-dot"></i>${e.playedElsewhere} competitions</span><span><i class="sold-dot"></i>${e.sold} sold</span></div>
+      <div class="legend"><span><i class="collection-dot"></i>${e.collection} Collection</span><span><i class="played-elsewhere-dot"></i>${e.playedElsewhere} Competition</span><span><i class="wishlist-dot"></i>${e.wishlist} Want</span><span><i class="sold-dot"></i>${e.sold} Sold</span></div>
     </section>
     ${ne()}
     <section class="played-stats" aria-label="Played puzzle statistics">
@@ -110,9 +110,9 @@
     <div class="two-col"><label>Brand <input name="brand" maxlength="80" value="${$(e?.brand??``)}" /></label>
       <label>Number of pieces <input name="pieces" type="number" min="1" max="100000" required value="${e?.pieces??500}" /></label></div>
     <fieldset><legend>Organize as</legend><div class="choice-row">
-      <label><input type="radio" name="status" value="collection" ${!e||e.status===`collection`?`checked`:``}/> In my collection</label>
-      <label><input type="radio" name="status" value="wishlist" ${e?.status===`wishlist`?`checked`:``}/> Want to play</label>
-      <label><input type="radio" name="status" value="played-elsewhere" ${e?.status===`played-elsewhere`?`checked`:``}/> Competitions</label>
+      <label><input type="radio" name="status" value="collection" ${!e||e.status===`collection`?`checked`:``}/> Collection</label>
+      <label><input type="radio" name="status" value="played-elsewhere" ${e?.status===`played-elsewhere`?`checked`:``}/> Competition</label>
+      <label><input type="radio" name="status" value="wishlist" ${e?.status===`wishlist`?`checked`:``}/> Want</label>
       <label><input type="radio" name="status" value="sold" ${e?.status===`sold`?`checked`:``}/> Sold</label>
     </div></fieldset>
     <div hidden><div class="two-col"><label>Barcode <span class="input-action"><input name="barcode" inputmode="numeric" maxlength="64" value="${$(e?.barcode??``)}" />
@@ -153,7 +153,7 @@
     <div class="modal-head"><h2>${t?`Edit play`:`Record a play`} · ${$(U(e))}</h2><button type="button" class="icon-button" data-cancel aria-label="Close">×</button></div>
     ${L(t)}
     <div class="modal-actions"><button type="button" data-cancel>Cancel</button><button type="submit" class="primary">${t?`Save changes`:`Save play`}</button></div>
-  </form>`,n.querySelectorAll(`[data-cancel]`).forEach(e=>e.addEventListener(`click`,()=>n.close()));let r=n.querySelector(`[data-play-form]`);G(r),R(r,``,t?.type??`singles`,t?.otherPlayers??[]),r.addEventListener(`submit`,async i=>{if(i.preventDefault(),!r.reportValidity())return;let a;try{a=await z(r,``,t)}catch{alert(`One of those photos could not be read. Please choose another image.`);return}let o=t?e.plays.map(e=>e.id===t.id?a:e):[...e.plays,a],s={...e,plays:o,updatedAt:new Date().toISOString()};E(h.map(t=>t.id===e.id?s:t))&&(n.close(),D())}),n.showModal()}function V(e){return e===`doubles`?`Doubles`:e===`group`?`Team`:e===`untimed`?`Untimed`:`Singles`}function H(e){return e===`collection`?`In collection`:e===`wishlist`?`Want to play`:e===`sold`?`Sold`:`Competitions`}function U(e){return e.title.trim()||`Untitled puzzle`}function W(e,t,n=!1){return`<fieldset data-photo-picker>
+  </form>`,n.querySelectorAll(`[data-cancel]`).forEach(e=>e.addEventListener(`click`,()=>n.close()));let r=n.querySelector(`[data-play-form]`);G(r),R(r,``,t?.type??`singles`,t?.otherPlayers??[]),r.addEventListener(`submit`,async i=>{if(i.preventDefault(),!r.reportValidity())return;let a;try{a=await z(r,``,t)}catch{alert(`One of those photos could not be read. Please choose another image.`);return}let o=t?e.plays.map(e=>e.id===t.id?a:e):[...e.plays,a],s={...e,plays:o,updatedAt:new Date().toISOString()};E(h.map(t=>t.id===e.id?s:t))&&(n.close(),D())}),n.showModal()}function V(e){return e===`doubles`?`Doubles`:e===`group`?`Team`:e===`untimed`?`Untimed`:`Singles`}function H(e){return e===`collection`?`Collection`:e===`wishlist`?`Want`:e===`sold`?`Sold`:`Competition`}function U(e){return e.title.trim()||`Untitled puzzle`}function W(e,t,n=!1){return`<fieldset data-photo-picker>
     <legend>${e}</legend>
     <button type="button" class="primary" data-choose-photo aria-label="Choose ${e.toLowerCase()}">Choose photo</button>
     <input name="${t}" type="file" accept="image/*" ${n?`multiple`:``} hidden data-photo-gallery />
